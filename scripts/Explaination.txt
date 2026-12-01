@@ -1,0 +1,25 @@
+Node set V contains a node for each decision variable and one node for each constraint.
+So V =  N ∪ M
+
+Edge set E contains all the edges between decision variables and contraint nodes, such that the decision variable n has a non-zero coefficient in constraint m
+The edge weights are the coefficient of variable n in constraint m
+
+Features :
+
+For decision variables nodes
+    - vt : Variable type - binary = 1, continuous = 0, integer = -1
+    - lb : Lower bound - The lower bound of the variable, if unbounded in negative direction lb = -1000
+    - up : Upper bound - The upper bound of the variable, if unbounded in positive direction up = 1000 
+    - oc : Objective function coefficient, if it's a maximization, multiply the oc by -1
+
+For constraint nodes
+    - cs : Constraint sense : >= is 1, = is 0, <= is -1
+    - rhs : Right-hand-side value of the constraint
+
+The feature vector is as follows :
+    [vt lb up oc cs rhs]
+
+if some values are not defined such as the cs and rhs for decision variable nodes, the value of those features is set to 0
+
+
+We need to add a self referencing edge with value 1 for each node to satsifie the formula in section 3.2.1
